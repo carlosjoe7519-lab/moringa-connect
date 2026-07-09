@@ -18,22 +18,19 @@ export function feedUIComponent(feed){
           <i class="bi bi-chat-right-text"></i> 4k</button>
       </div>
       <div class="comments px-3 flex flex-col gap-3 mb-3">
-        <div class="py-1 flex gap-3 text-sm">
-          <i class="bi bi-person-circle text-3xl"></i>
-          <div>
-            <strong>Commenter Username</strong>
-            <p>This is very touching, it must have been very expensive</p>
+        ${feed.comments.map(c => `
+          <div class="py-1 flex gap-3 text-sm">
+            <i class="bi bi-person-circle text-3xl"></i>
+            <div>
+              <strong>${c.user}</strong>
+              <p>${c.message}</p>
+            </div>
           </div>
-        </div>
-
-        <div class="py-1 flex gap-3 text-sm">
-          <i class="bi bi-person-circle text-3xl"></i>
-          <div>
-            <strong>Commenter 2</strong>
-            <p>How many millage does it have, are you selling</p>
-          </div>
-        </div>
-
+        `).join("")}
+      </div>
+      <div class="px-3 pb-3 flex gap-2">
+        <input type="text" class="comment-input border rounded px-2 flex-1" data-feedid="${feed.id}" placeholder="Write a comment..." />
+        <button class="add-comment-btn bg-blue-200 px-3 rounded" data-feedid="${feed.id}">Post</button>
       </div>
     </div>`
 };
